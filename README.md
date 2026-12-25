@@ -2,7 +2,7 @@
 
 A study, focus and dopamine-detox app for Android, in **English and Arabic**. Zenith combines a Pomodoro timer, habits and rewards, detox tools, a journal, leaderboards and friend chats in one small app.
 
-**Latest version:** 4.2.1 · **Download:** [latest release](https://github.com/ward6134/Zenith-Releases/releases/latest)
+**Latest version:** 4.6 · **Download:** [latest release](https://github.com/ward6134/Zenith-Releases/releases/latest)
 
 ## Contents
 
@@ -60,7 +60,18 @@ A study, focus and dopamine-detox app for Android, in **English and Arabic**. Ze
 - Send, accept, decline and cancel friend requests.
 - Direct messages and group chats.
 - Add members to a group, or leave it.
+- Group picture, name and description, editable by any member.
+- A group chat for a whole leaderboard, without adding each other first.
+- Delete a chat for yourself.
+- Reply to one or several messages, or swipe a message to reply.
+- Copy, forward, unsend your own messages, or delete messages for yourself.
+- Group admins can remove members, choose admins and set what members may do.
 - A message that fails to send stays in the text box.
+- Chat backgrounds (colors, gradients or your photo) and bubble colors, on your device only.
+- Share today's study time as a card.
+- Crop profile pictures and backgrounds before using them.
+- Tap people to see their level, XP, streak and study time.
+- Online status and last seen for friends and people who share a group or leaderboard with you.
 
 ### Account and sync
 - Sign up with email and password; set a username and picture.
@@ -159,6 +170,19 @@ The user should change the temporary password right away.
 
 ## Changelog
 
+### 4.6
+- Added the message menu, swipe to reply, forwarding, unsend, group admins and settings (needs `zenith_database_update_4.6.sql`).
+- Made the "remove wallpaper" button readable on any wallpaper.
+
+### 4.5
+- Added group details, leaderboard group chats, deleting chats and replies (needs `zenith_database_update_4.5.sql`).
+
+### 4.4
+- Added profiles with level, XP and study time, and online status (needs `zenith_database_update_4.4.sql`).
+
+### 4.3
+- Added chat backgrounds and bubble colors, the study card and picture cropping.
+
 ### 4.2.1
 - Fixed the screen moving too far up when the keyboard opens.
 
@@ -202,10 +226,16 @@ The user should change the temporary password right away.
 
 | Version | Planned |
 |---|---|
-| 4.3 | Chat backgrounds and colors, "studied today" card, picture cropping |
-| 4.4 | Profiles with level, XP and study time; online status |
-| 4.5 | Group picture, name and description; group chats from a leaderboard; deleting chats |
-| 4.6 | Replying to one or several messages; message notifications |
-| 4.7 | Photos, voice messages and video |
+| 4.7 | Ringtone when a timer ends, beep with one minute left, small movable floating timer with a transparent background |
+| 4.8 | Message notifications |
+| 4.9 | Photos, voice messages and video |
 
 Later: journal encryption with sync on by default.
+
+## Developer account
+
+Run once in the Supabase SQL Editor, with your own email, to be an admin in every group you are in:
+
+```sql
+insert into public.app_admins select id from auth.users where email = 'you@example.com' on conflict do nothing;
+```
