@@ -38,7 +38,7 @@ A study, focus and dopamine-detox app for Android, in **English and Arabic**. Ze
 - Daily habits with a 12-week chain view.
 - Easy, medium and hard quests, with editable goals.
 - XP, levels, coins, streaks, streak freezes and badges.
-- Surprise bonuses after completed focus sessions, with a one-time confetti burst.
+- Surprise bonuses after completed focus sessions.
 - 24 wallpapers with full-screen preview and purchase confirmation.
 
 ### Detox
@@ -53,33 +53,29 @@ A study, focus and dopamine-detox app for Android, in **English and Arabic**. Ze
 ### Leaderboards
 - Private groups joined with an invite code.
 - Today and This week rankings.
-- Share the invite code, or leave a leaderboard.
 
 ### Friends and chats
-- Search people by part of their name, even if it contains emojis or fancy letters.
+- Search people by name.
 - Send, accept, decline and cancel friend requests.
 - Direct messages and group chats.
 - Add members to a group, or leave it.
 - Group picture, name and description, editable by any member.
 - A group chat for a whole leaderboard, without adding each other first.
-- Delete a chat for yourself.
 - Reply to one or several messages, or swipe a message to reply.
 - Copy, forward, unsend your own messages, or delete messages for yourself.
 - Group admins can remove members, choose admins and set what members may do.
 - A message that fails to send stays in the text box.
 - Chat backgrounds (colors, gradients or your photo) and bubble colors, on your device only.
 - Share today's study time as a card.
-- Crop profile pictures and backgrounds before using them.
 - Tap people to see their level, XP, streak and study time.
 - Online status and last seen for friends and people who share a group or leaderboard with you.
 
 ### Account and sync
 - Sign up with email and password; set a username and picture.
-- Change your name or password, or delete your account.
 - Cloud sync for progress, settings and theme. Journal sync is optional.
 
 ### Look and language
-- Clean layout without card outlines, with icon tabs whose names slide out.
+- Clean layout.
 - Accent colors and a custom color picker, light, dark and AMOLED modes, fonts and corner roundness.
 - Wallpapers or your own photo, with blur and dim.
 - English and Arabic with instant switching and full right-to-left layout.
@@ -136,30 +132,6 @@ Inside the zip, under `app/src/main/java/app/zenith/`:
 
 Every visible text must exist in both `res/values/strings.xml` and `res/values-ar/strings.xml`.
 
-## Building and releasing
-
-1. Set these values in `overrides/en.xml`, each with `translatable="false"`: `supabase_url`, `supabase_key` (the **publishable** key only) and `update_repo` (for example `ward6134/Zenith-Releases`).
-2. Upload the new `zenith.zip` to the repository.
-3. In **Actions**, run the **release** workflow and download the APK.
-4. Test it on a device.
-5. In the public releases repository, create a release tagged with the version (for example `v4.2.1`), attach the APK and write the changes. For two languages, write English, then a line with `---`, then Arabic.
-
-Keep the source repository private: it contains the signing key.
-
-## Backend setup
-
-The app needs a Supabase project with its tables and functions. The full initial database script is not part of this repository. The 3.9 additions are in `zenith_database_update.sql`, which should be kept with the project.
-
-To reset a user's password, run this in the Supabase SQL Editor, only when they ask:
-
-```sql
-update auth.users
-set encrypted_password = extensions.crypt('TEMP-PASSWORD', extensions.gen_salt('bf'))
-where email = 'friend@example.com';
-```
-
-The user should change the temporary password right away.
-
 ## Known limitations
 
 - Floating windows may get around app blocking.
@@ -167,75 +139,3 @@ The user should change the temporary password right away.
 - If Android closes the app, the countdown resets, although credited minutes are kept.
 - Android 14 allows swiping the timer notification away; it returns while the timer runs.
 - There are no message notifications yet.
-
-## Changelog
-
-### 4.6
-- Added the message menu, swipe to reply, forwarding, unsend, group admins and settings (needs `zenith_database_update_4.6.sql`).
-- Made the "remove wallpaper" button readable on any wallpaper.
-
-### 4.5
-- Added group details, leaderboard group chats, deleting chats and replies (needs `zenith_database_update_4.5.sql`).
-
-### 4.4
-- Added profiles with level, XP and study time, and online status (needs `zenith_database_update_4.4.sql`).
-
-### 4.3
-- Added chat backgrounds and bubble colors, the study card and picture cropping.
-
-### 4.2.1
-- Fixed the screen moving too far up when the keyboard opens.
-
-### 4.2
-- Added app blocking during focus sessions.
-
-### 4.1
-- Added the in-app update popup.
-- Redesigned the timer notification and made it high priority.
-
-### 4.0
-- Cleaner design without card outlines.
-- Softer buttons, chips and text fields.
-- More icon tabs, larger timer, page fade transitions.
-
-### 3.9.2
-- Fixed the tablet sidebar setting not saving, and added a scrollbar.
-- Fixed 5-minute credits counting as separate sessions and shrinking the final reward.
-- Fixed leaderboard uploads that could be rejected.
-
-### 3.9.1
-- Added 5-minute progress credits and the tablet sidebar option.
-- Confetti plays once.
-
-### 3.9
-- Added name search, cancelling friend requests, adding group members and leaving leaderboards.
-
-### 3.8.2
-- Added icon tabs for Chats and Friends.
-- Added wallpaper preview and purchase confirmation.
-
-### 3.8.1
-- Fixed lost text and hidden errors when a message failed to send.
-- Fixed inappropriate Arabic wording on the empty chats screen.
-
-### 3.8
-- Added friends, direct messages and group chats.
-- Earlier versions built the timer, habits, detox, journal, study log, rewards, themes, Arabic support, accounts, sync and leaderboards.
-
-## Roadmap
-
-| Version | Planned |
-|---|---|
-| 4.7 | Ringtone when a timer ends, beep with one minute left, small movable floating timer with a transparent background |
-| 4.8 | Message notifications |
-| 4.9 | Photos, voice messages and video |
-
-Later: journal encryption with sync on by default.
-
-## Developer account
-
-Run once in the Supabase SQL Editor, with your own email, to be an admin in every group you are in:
-
-```sql
-insert into public.app_admins select id from auth.users where email = 'you@example.com' on conflict do nothing;
-```
